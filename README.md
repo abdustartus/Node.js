@@ -34,4 +34,4 @@ TheJenkinsfile here handles everything automatically across these stages:
 
 ## Finding Your App
 When all pipeline stages turn green, hit up the app at the AWS Load Balancer DNS:  
-http://<ALB-DNS-NAME>:8081
+`http://<ALB-DNS-NAME>:8081`

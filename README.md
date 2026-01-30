@@ -1,43 +1,37 @@
-This repository contains a containerized Node.js application integrated with a professional **Jenkins Blue Ocean** pipeline. It demonstrates a complete automated lifecycle: from source code commit to a live production environment on AWS.
+This repo holds a containerized Node.js app hooked up to a Jenkins Blue Ocean pipeline. It's a full end-to-end demo: commit your code, and it automatically rolls out to production on AWS.
 
-## 🛠️ Technology Stack
+## Tech Stack
+- **Runtime**: Node.js
+- **Containers**: Docker
+- **CI/CD**: Jenkins (declarative pipeline)
+- **Image Registry**: AWS ECR
+- **Deployment**: AWS EC2 + Application Load Balancer
 
-* **Runtime**: Node.js
-* **Containerization**: Docker
-* **CI/CD**: Jenkins (Declarative Pipeline)
-* **Artifacts**: Amazon ECR (Elastic Container Registry)
-* **Cloud**: AWS EC2 & Application Load Balancer
+## How the Jenkins Pipeline Works
+TheJenkinsfile here handles everything automatically across these stages:
 
-## 🏗️ The Jenkins Pipeline Lifecycle
+1. **Prep**: Sets up AWS region and ECR URI environment vars.
+2. **Code Pull**: Grabs the latest from this GitHub repo.
+3. **Build**: Creates a lean production-ready Docker image for the Node app.
+4. **Security & Push**: Authenticates to ECR and pushes the tagged image.
+5. **Blue/Green Deploy**:
+   - SSHes into the App-Host using apps-host-ssh creds.
+   - Pulls the new image from ECR.
+   - Stops/removes the old container cleanly.
+   - Fires up the new one on port 8081.
 
-The `Jenkinsfile` in this repository automates the following stages:
+## Getting It Running
 
-1. **Preparation**: Environment variables are initialized for AWS Region and ECR URI.
-2. **Source Control**: Pulls the latest code from this GitHub repository.
-3. **Docker Build**: Builds a lightweight production image of the Node.js app.
-4. **Security & Push**: Authenticates with **Amazon ECR** and pushes the versioned image.
-5. **Blue/Green Style Deployment**:
-* SSHs into the **App-Host** using `apps-host-ssh` credentials.
-* Pulls the fresh image from ECR.
-* Gracefully stops and removes the old container.
-* Launches the new container on port `8081`.
+### Prerequisites
+- Provision your infra using the [Terraform repo](https://github.com/abdustartus/Terraform-Code-Repository).
+- Configure servers with the [Ansible repo](https://github.com/abdustartus/Ansible-Code-Repository) (search if the link glitches).
 
+### Quick Deploy Steps
+1. Set up a new Pipeline project in Jenkins.
+2. In "Pipeline Script from SCM," drop in this repo's GitHub URL.
+3. Add your AWS and SSH creds to Jenkins' credential store.
+4. Hit **Build Now**.
 
-## 🚀 How to Deploy
-
-### **Prerequisites**
-
-* Infrastructure must be provisioned via the [Terraform Repo](https://github.com/abdustartus/Terraform-Code-Repository).
-* Servers must be configured via the [Ansible Repo](https://www.google.com/search?q=https://github.com/abdustartus/Ansible-Code-Repository).
-
-### **Execution**
-
-1. Create a **Pipeline Project** in Jenkins.
-2. Under **Pipeline Script from SCM**, paste this GitHub URL.
-3. Add your AWS and SSH credentials to the Jenkins Credential Store.
-4. Click **Build Now**.
-
-## 🔗 Access the App
-
-Once the pipeline shows all green stages, the application is accessible via the **AWS Load Balancer DNS**:
-`http://<ALB-DNS-NAME>:8081`
+## Finding Your App
+When all pipeline stages turn green, hit up the app at the AWS Load Balancer DNS:  
+http://<ALB-DNS-NAME>:8081

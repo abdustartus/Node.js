@@ -27,8 +27,8 @@ The `Jenkinsfile` in this repository automates the following stages:
 
 ### **Prerequisites**
 
-* Infrastructure must be provisioned via the [Terraform Repo](https://www.google.com/search?q=LINK_TO_YOUR_TF_REPO).
-* Servers must be configured via the [Ansible Repo](https://www.google.com/search?q=LINK_TO_YOUR_ANSIBLE_REPO).
+* Infrastructure must be provisioned via the [Terraform Repo](https://github.com/abdustartus/Terraform-Code-Repository).
+* Servers must be configured via the [Ansible Repo](https://www.google.com/search?q=https://github.com/abdustartus/Ansible-Code-Repository).
 
 ### **Execution**
 
